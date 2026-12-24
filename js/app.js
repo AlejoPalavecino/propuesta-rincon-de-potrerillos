@@ -254,19 +254,28 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#menu').classL
 
 /* ---------- Arranque ---------- */
 const barra = (v) => { $('#barra').style.transform = `scaleX(${v})`; };
+// La cabaña por dentro se arma después de entrar, o antes si ya la están por ver
+async function armarCabana() {
+  const caja = $('.maqueta');
+  await Promise.race([espera(4000), new Promise((r) => { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); r(); } }, { rootMargin: '900px' }); o.observe(caja); })]);
+  try {
+    const m = await import('./cabana3d.js'); cabana = await m.crearCabana($('#cabana3d'));
+    cabana.abrir($('#techo').getAttribute('aria-pressed') === 'true'); cabana.personas(+$('#resCab').textContent.replace(/\D/g, '') || Math.min(S.n, 6));
+  } catch (e) { console.warn('Sin 3D:', e); caja.classList.add('sin'); }
+}
+let entro = false;
 async function arrancar() {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   epoca('verano'); barra(.2); const h = location.hash.slice(1); actual = VISTAS[h] ? h : 'inicio';
   const tres = (async () => {
     try {
       const m = await import('./complejo3d.js'); barra(.7); await espera(30);
-      escena = m.crearComplejo($('#escena')); $('.fijo').classList.add('viva'); escena.epoca(raiz.dataset.e === 'invierno'); barra(.95);
+      escena = await m.crearComplejo($('#escena')); $('.fijo').classList.add('viva'); escena.epoca(raiz.dataset.e === 'invierno'); if (entro) escena.entrar(); barra(.95);
     } catch (e) { console.warn('Sin 3D:', e); $('.fijo').classList.add('sin'); }
-    try { cabana = (await import('./cabana3d.js')).crearCabana($('#cabana3d')); cabana.abrir(true); cabana.personas(Math.min(S.n, 6)); } catch (e) { console.warn('Sin 3D:', e); $('.maqueta').classList.add('sin'); }
   })();
   // La carga nunca retiene a nadie más de siete segundos
   await Promise.race([Promise.all([tres, document.fonts.ready, espera(quieto ? 0 : 1900)]), espera(7000)]);
   barra(1); await espera(quieto ? 0 : 260);
-  mostrar(h); $('#carga').classList.add('fin'); escena?.entrar(); mirar(); await espera(1200); $('#carga').remove();
+  mostrar(h); $('#carga').classList.add('fin'); entro = true; escena?.entrar(); mirar(); armarCabana(); await espera(1200); $('#carga').remove();
 }
 arrancar();
