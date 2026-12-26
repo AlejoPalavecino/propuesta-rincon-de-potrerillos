@@ -4,120 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#114f8b">
+<meta name="theme-color" content="#24507f">
 <title>Rincón de Potrerillos, propuesta de web</title>
 <meta name="description" content="Propuesta de diseño de Cumbres Digitales para Rincón de Potrerillos. No es el sitio oficial.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23114f8b'/%3E%3Cpath d='M4 17 16 6l12 11' fill='none' stroke='%23e7b648' stroke-width='4'/%3E%3Cpath d='M8 17v10h16V17' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23183450'/%3E%3Cpath d='M4 23 12 11l5 7 4-5 7 10' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@300;400;500;600&family=Petrona:wght@200;300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
 </head>
-<body>
+<body class="sobre">
 <a class="saltar" href="#contenido">Ir al contenido</a>
-
-<div class="carga" id="carga" role="status" aria-label="Cargando">
-  <div class="postes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="obra">
-    <svg viewBox="0 0 320 220" aria-hidden="true">
-      <path class="muro" d="M62 118H258V200H62Z"/><path class="muro" d="M62 118 160 44 258 118Z"/>
-      <path class="v v1" d="M66 204V112"/><path class="v v2" d="M254 204V112"/><path class="v v3" d="M56 116H264"/><path class="v v4" d="M160 116V52"/>
-      <path class="v t1" d="M34 134 160 36"/><path class="v t2" d="M286 134 160 36"/>
-      <rect class="luz" x="180" y="140" width="50" height="38"/><rect class="puerta" x="92" y="138" width="34" height="62"/>
-    </svg>
-    <strong>Rincón de Potrerillos</strong>
-    <span class="barra"><i id="barra"></i></span>
-  </div>
-</div>
-<div class="telon" id="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="cab">
   <a class="marca" href="#inicio">Rincón de Potrerillos</a>
   <nav id="menu" aria-label="Principal">
-    <a href="#casona">La casona</a><a href="#cabana">Las cabañas</a><a href="#dia">Un día acá</a><a href="#tarifas">Tarifas</a><a href="#llegar">Cómo llegar</a>
+    <a href="#quedarse">Alojamiento</a><a href="#fotos">Por dentro</a><a href="#hacer">Qué hacer</a><a href="#tarifas">Tarifas</a><a href="#llegar">Cómo llegar</a>
   </nav>
-  <a class="btn" href="#reservar">Reservar</a>
+  <a class="reserva-cab" href="#reservar">Reservar</a>
   <button class="abre" id="abre" aria-expanded="false" aria-controls="menu"><span class="oculto">Menú</span><i></i><i></i></button>
 </header>
 
 <main id="contenido" tabindex="-1">
 <div id="v-inicio">
-  <section class="tour" id="recorrido" aria-label="Recorrido por el complejo">
-    <div class="fijo">
-      <canvas id="escena" role="img" aria-label="Recreación en 3D del complejo: la casona, las cabañas, las dos piletas, el arroyo y el Cordón del Plata"></canvas>
-      <div class="mandos">
-        <div class="llave" role="group" aria-label="Época"><button data-epoca="verano" aria-pressed="true">Verano</button><button data-epoca="invierno" aria-pressed="false">Invierno</button></div>
-        <div class="llave" role="group" aria-label="Momento"><button data-hora="dia" aria-pressed="true">Día</button><button data-hora="noche" aria-pressed="false">Noche</button></div>
-      </div>
-      <nav class="paradas" id="paradas" aria-label="Paradas del recorrido"></nav>
-    </div>
-    <div class="textos">
-      <div class="parada" data-n="0"><div class="tit">
-        <h1>Acá la montaña entra por la ventana</h1>
-        <p>Cabañas para 2 a 6 personas y una casona para 12, con dos piletas y un arroyo que cruza el parque. En Las Vegas, Potrerillos.</p>
-        <p class="acc"><a class="btn" href="#reservar">Elegir fechas</a><button class="btn claro" data-parada="1">Recorrer el complejo</button></p>
-      </div></div>
-      <div class="parada" data-n="1"><article class="ficha3">
-        <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-04Gr.webp" alt="Mesa larga servida frente a la cocina de ladrillo">
-        <div><h2>La casona</h2><p>400 m² para juntar hasta 12 personas en la misma mesa.</p><a class="btn" href="#casona">Ver la casona</a></div></article></div>
-      <div class="parada" data-n="2"><article class="ficha3">
-        <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-06Gr.webp" alt="Galería de una cabaña con pérgola de troncos y vigas azules">
-        <div><h2>Las cabañas</h2><p>De dos plantas, con galería y ventanales al parque. Entran de 2 a 6 personas.</p><a class="btn" href="#cabana">Ver las cabañas</a></div></article></div>
-      <div class="parada" data-n="3"><article class="ficha3">
-        <img id="fotopileta" src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-00Gr.webp" alt="Pileta con cascada de piedra y reposeras">
-        <div><h2 id="titpileta">Las dos piletas</h2><p id="txtpileta">Unidas por una cascada de piedra, con 25 reposeras alrededor. Abren en verano.</p></div></article></div>
-      <div class="parada" data-n="4"><article class="ficha3">
-        <img src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-14Gr.webp" alt="Caballos pastando junto al arroyo">
-        <div><h2>El arroyo y el cerro</h2><p>El arroyo cruza la propiedad y se baja caminando. Atrás empieza el cerro.</p><a class="btn" href="#dia">Ver un día acá</a></div></article></div>
-    </div>
-  </section>
-
-  <section class="muro adentro" id="adentro">
-    <div class="pano azul">
-      <h2>Abran el techo y elijan cama</h2>
-      <p>Así se reparte una cabaña de dos plantas. Cambien la cantidad y miren qué camas usan.</p>
-      <div class="cuantos"><span id="lp1">Personas</span><div class="paso" data-personas="6" role="group" aria-labelledby="lp1"></div></div>
-      <ul class="camas" id="camas">
-        <li data-c="1"><strong>Dormitorio cerrado</strong>Cama matrimonial con colchón king</li>
-        <li data-c="2"><strong>Planta alta</strong>Dos camas, que también se arman como matrimonial</li>
-        <li data-c="3"><strong>Estar</strong>Dos camas que de día son sillones</li>
-      </ul>
-      <p class="acc"><a class="btn" href="#reservar" id="resCab">Reservar para 4</a></p>
-    </div>
-    <div class="maqueta"><canvas id="cabana3d" tabindex="0" role="img" aria-label="Cabaña en 3D con el techo levantado. Con las flechas izquierda y derecha se gira."></canvas>
-      <button class="btn chico" id="techo" aria-pressed="true">Cerrar el techo</button><span class="ayuda">Arrastren para girarla</span></div>
-  </section>
-
-  <section class="tira" id="fotos" aria-labelledby="tf">
-    <div class="ancho fila"><h2 id="tf">Así son por dentro</h2><div class="flechas"><button data-tira="-1" aria-label="Fotos anteriores">‹</button><button data-tira="1" aria-label="Fotos siguientes">›</button></div></div>
-    <div class="riel" id="riel" tabindex="0" role="group" aria-label="Galería de fotos"></div>
-  </section>
-
-  <section class="dia" id="dia" aria-labelledby="td">
+  <section class="hero" id="hero">
+    <div class="cuadro"><img id="portada" fetchpriority="high" alt="El Cordón del Plata nevado, bajo un cielo despejado"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mendoza_-_Cord%C3%B3n_del_Plata.JPG/1920px-Mendoza_-_Cord%C3%B3n_del_Plata.JPG"
+      srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mendoza_-_Cord%C3%B3n_del_Plata.JPG/1280px-Mendoza_-_Cord%C3%B3n_del_Plata.JPG 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mendoza_-_Cord%C3%B3n_del_Plata.JPG/1920px-Mendoza_-_Cord%C3%B3n_del_Plata.JPG 1920w"
+      sizes="(max-width:820px) 1280px, 100vw"></div>
     <div class="ancho">
-      <div class="fila"><h2 id="td">Un día en el Rincón</h2>
-        <div class="llave" role="group" aria-label="Época"><button data-epoca="verano" aria-pressed="true">Verano</button><button data-epoca="invierno" aria-pressed="false">Invierno</button></div></div>
-      <ol class="horas" id="horas"></ol>
+      <h1>Dormir al pie de la cordillera</h1>
+      <p>Cabañas para 2 a 6 personas y una casona para 12, en Las Vegas, Potrerillos.</p>
+      <a class="btn claro" href="#reservar">Elegir fechas</a>
     </div>
   </section>
 
-  <section class="muro tarifas" id="tarifas">
-    <div class="pano barre"><h2>Tarifas por noche</h2><div id="tabla"></div><p class="chica">Se entra desde las 14 y se sale hasta las 10.</p></div>
-    <aside class="pano nota"><h3>Nota para ustedes</h3><p>Los precios se cargan desde el panel, sin llamar a nadie. Prueben: pongan una tarifa y vuelvan a mirar esta tabla.</p><a class="btn oscuro" href="#panel">Abrir el panel</a></aside>
+  <section class="quedarse" id="quedarse" aria-labelledby="tq">
+    <div class="ancho cabeza"><h2 id="tq">¿Con quién vienen?</h2><p>El complejo tiene cabañas de dos plantas y una casona de 400 m². Elijan según cuántos son.</p></div>
+    <div class="hojas" id="hojas"></div>
   </section>
 
-  <section class="muro llegar" id="llegar">
-    <div class="pano barre"><h2>A 50 km de la Ciudad de Mendoza</h2><p>Av. Valle del Sol, Las Vegas, Potrerillos. A 2.100 metros de altura.</p>
-      <div class="tramo"><span>Cacheuta</span><i style="--k:.16">12 km</i></div><div class="tramo"><span>Ciudad de Mendoza</span><i style="--k:.667">50 km</i></div><div class="tramo"><span>Aeropuerto</span><i style="--k:1">75 km</i></div>
-      <p class="acc"><a class="btn oscuro" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Complejo+Rincon+de+Potrerillos+Las+Vegas+Mendoza">Abrir en Google Maps</a></p></div>
-    <figure class="foto barre"><img loading="lazy" src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-13Gr.webp" alt="Vista aérea del complejo con las piletas en el centro"><figcaption>El complejo desde arriba</figcaption></figure>
+  <section class="paseo" id="fotos" aria-labelledby="tf">
+    <div class="quieta">
+      <div class="ancho cabeza"><h2 id="tf">Las cabañas por dentro</h2><button type="button" class="enlace" data-foto="13">Ver todas las fotos</button></div>
+      <div class="riel" id="riel" role="group" aria-label="Fotos de los ambientes"></div>
+    </div>
   </section>
 
-  <section class="muro dudas">
-    <div class="pano cielo barre"><q>Una vista inmejorable</q><p>Virginia, mayo de 2026. El complejo tiene 5 puntos sobre 5 en Welcome Argentina, con 4 opiniones.</p></div>
-    <div class="pano"><h2>Antes de venir</h2>
+  <section class="hacer" id="hacer" aria-labelledby="th">
+    <div class="ancho">
+      <h2 id="th">Qué hacer sin sacar el auto</h2>
+      <div class="planes"><div class="lista-planes" id="planes"></div><div class="vista-plan" id="vistaplan"></div></div>
+      <p class="cerca">Cerca hay rafting, tirolesa y cabalgatas. Las termas de Cacheuta quedan a 12 km.</p>
+    </div>
+  </section>
+
+  <section class="tarifas ancho" id="tarifas">
+    <div><h2>Tarifas por noche</h2><p>Se entra desde las 14 y se sale hasta las 10. La ropa de cama está incluida.</p>
+      <p class="nota">Para ustedes: los precios se cargan desde el panel, sin llamar a nadie. <a href="#panel">Abrir el panel</a></p></div>
+    <div id="tabla"></div>
+  </section>
+
+  <section class="llegar" id="llegar">
+    <figure class="barre"><button type="button" data-foto="13"><img loading="lazy" src="https://www.welcomeargentina.com/plantillas/webp/grandes/65491-13Gr.webp" alt="Vista aérea del complejo con las piletas en el centro"></button></figure>
+    <div><h2>A 50 km de la Ciudad de Mendoza</h2><p>Av. Valle del Sol, Las Vegas, Potrerillos. A 2.100 metros de altura.</p>
+      <dl><div><dt>Termas de Cacheuta</dt><dd>12 km</dd></div><div><dt>Ciudad de Mendoza</dt><dd>50 km</dd></div><div><dt>Aeropuerto</dt><dd>75 km</dd></div></dl>
+      <a class="btn linea" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Complejo+Rincon+de+Potrerillos+Las+Vegas+Mendoza">Abrir en Google Maps</a></div>
+  </section>
+
+  <section class="dudas ancho">
+    <h2>Antes de venir</h2>
+    <div>
       <details open><summary>¿Hay que llevar sábanas?</summary><p>No. La ropa de cama está incluida.</p></details>
       <details><summary>¿Las piletas abren todo el año?</summary><p>No, solo en verano. En invierno el complejo suele verse nevado.</p></details>
       <details><summary>¿Hay lugar para el auto?</summary><p>Sí, el estacionamiento es gratis y hay lugares cubiertos.</p></details>
@@ -125,18 +84,18 @@
     </div>
   </section>
 
-  <section class="cierre"><div class="ancho"><h2>¿Cuántos son y cuándo vienen?</h2><a class="btn" href="#reservar">Reservar</a></div></section>
+  <section class="cierre"><div class="ancho"><h2>¿Cuándo vienen?</h2><p>Eligen fechas, dicen cuántos son y la consulta le llega directo al complejo.</p><a class="btn claro" href="#reservar">Elegir fechas</a></div></section>
 </div>
 <div id="v-otra" hidden></div>
 </main>
 
 <footer><div class="ancho">
   <div><span class="marca">Rincón de Potrerillos</span><p>WhatsApp 261 665-7983<br>rincondepotrerillosmza@gmail.com<br><a href="https://www.facebook.com/rincondepotrerillos/">Facebook</a></p></div>
-  <p class="legal">Propuesta de diseño de <a href="https://cumbresdigitales.com.ar">Cumbres Digitales</a>. No es el sitio oficial y no toma reservas. La escena 3D es una recreación. Las fotos son las que el complejo tiene publicadas en Welcome Argentina. <a href="#panel">Ver el panel del complejo</a></p>
+  <p class="legal">Propuesta de diseño de <a href="https://cumbresdigitales.com.ar">Cumbres Digitales</a>. No es el sitio oficial y no toma reservas. Las fotos del complejo son las que tiene publicadas en Welcome Argentina. Foto de portada: <a href="https://commons.wikimedia.org/wiki/File:Mendoza_-_Cord%C3%B3n_del_Plata.JPG">Cordón del Plata</a>, de Leandro Kibisz, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, recortada y oscurecida. <a href="#panel">Ver el panel del complejo</a></p>
 </div></footer>
 
 <div class="aviso">Propuesta de Cumbres Digitales. No es el sitio oficial.</div>
-<dialog id="visor" aria-label="Foto ampliada"><img alt=""><p></p><button class="btn" value="cerrar">Cerrar</button></dialog>
+<dialog id="visor" aria-label="Fotos del complejo"><img alt=""><div class="pie-visor"><p aria-live="polite"></p><button type="button" data-v="-1">Anterior</button><button type="button" data-v="1">Siguiente</button><button type="button" data-v="0">Cerrar</button></div></dialog>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

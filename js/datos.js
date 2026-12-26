@@ -1,46 +1,60 @@
 // Contenido del sitio y datos de ejemplo. Nada de esto sale del navegador de quien mira.
 export const foto = (n) => `https://www.welcomeargentina.com/plantillas/webp/grandes/65491-${String(n).padStart(2, '0')}Gr.webp`;
 
+// Todas las fotos del visor, en orden de recorrido: número, título y descripción
 export const FOTOS = [
+  [13, 'El complejo desde arriba', 'Vista aérea del complejo con las piletas en el centro'],
+  [2, 'La entrada', 'Casa de piedra y madera detrás de los pinos del parque'],
+  [6, 'Galería de una cabaña', 'Galería de una cabaña con pérgola de troncos y vigas azules'],
   [12, 'Comedor y planta alta', 'Comedor con vigas azules, ladrillo a la vista y techo de madera'],
   [7, 'Estar con hogar', 'Estar con sillones, mesa de madera y hogar en la esquina'],
   [8, 'Cocina', 'Cocina con mesada de granito, microondas y heladera'],
   [11, 'Dormitorio', 'Cama matrimonial con toallas y cortina roja'],
-  [10, 'Living con ventanal', 'Living con sillones de cuero y ventanal al cerro'],
   [9, 'Dos camas', 'Habitación con dos camas individuales'],
+  [10, 'Living con ventanal', 'Living con sillones de cuero y ventanal al cerro'],
+  [4, 'Mesa larga', 'Mesa larga de madera servida, con la cocina de ladrillo detrás'],
+  [3, 'Asado a leña', 'Un huésped cocina en la parrilla, a leña'],
+  [0, 'La pileta y el cerro', 'Pileta con cascada de piedra y reposeras, con el cerro detrás'],
+  [1, 'Junto a la cascada', 'Una mujer toma algo al borde de la pileta, junto a la cascada de piedra'],
+  [5, 'Tarde de pileta', 'Un grupo en la pileta'],
+  [14, 'Caballos en el arroyo', 'Caballos pastando junto al arroyo'],
+  [15, 'El complejo nevado', 'El parque y las cabañas cubiertos de nieve'],
+];
+
+// Las tres maneras de venir. La cabaña es la misma para dos o para seis.
+export const GRUPOS = [
+  { t: 'En pareja', d: 'Una cabaña para los dos, con cama king en el dormitorio y hogar a leña.', tipo: 'cabana', n: 2, ver: 'Ver la cabaña', img: 11, alt: 'Cama matrimonial con cortina roja de guarda amarilla' },
+  { t: 'En familia, hasta 6', d: 'Dos plantas, con dormitorio cerrado abajo, dos camas arriba y parrilla propia.', tipo: 'cabana', n: 4, ver: 'Ver la cabaña', img: 6, alt: 'Galería de una cabaña con pérgola de troncos y vigas azules' },
+  { t: 'Todo el grupo, hasta 12', d: 'La casona tiene 400 m² para que nadie duerma en otra casa.', tipo: 'casona', n: 10, ver: 'Ver la casona', img: 2, alt: 'Casa de piedra y madera detrás de los pinos del parque' },
+];
+
+// Paseo lateral: foto, ancho en celular, proporción y alto relativo
+export const PASEO = [[12, 460, '4/3', 1], [7, 330, '4/5', .84], [8, 420, '4/3', .72], [11, 340, '4/5', 1], [9, 420, '4/3', .78], [10, 480, '3/2', .92], [4, 460, '4/3', .8]];
+
+export const PLANES = [
+  ['Bajar al arroyo', 'Cruza la propiedad y se llega caminando.', 14, 'Caballos pastando junto al arroyo'],
+  ['Hacer un asado', 'Cada cabaña tiene su parrilla. La proveeduría queda cerca.', 3, 'Un huésped cocina en la parrilla, a leña'],
+  ['Pasar la tarde en la pileta', 'Son dos, unidas por una cascada de piedra. Abren en verano.', 0, 'Pileta con cascada de piedra y reposeras'],
+  ['Prender el hogar', 'Para la noche, con leña y sobremesa larga.', 7, 'Estar con mesa de madera y hogar en la esquina'],
+  ['Despertar con nieve', 'En invierno el parque suele amanecer blanco.', 15, 'El parque y las cabañas cubiertos de nieve'],
 ];
 
 export const TIPOS = {
   casona: {
-    nombre: 'La casona', art: 'la casona', max: 12, img: 4, alt: 'Mesa larga de madera servida, con la cocina de ladrillo detrás',
+    nombre: 'La casona', art: 'la casona', max: 12, img: 2, alt: 'Casa de piedra y madera detrás de los pinos del parque',
     titulo: 'La casona, para doce en la misma mesa', bajada: '400 m² para juntar a toda la familia o a los amigos sin repartirse en dos casas.',
     tiene: ['Hasta 12 personas', '400 m²', 'Ventanales grandes', 'Ropa de cama', 'Wifi gratis', 'TV por cable', 'Estacionamiento gratis', 'Piletas en verano'],
-    fotos: [10, 2, 15],
+    fotos: [13, 0, 15], aviso: 'Las fotos muestran el complejo. Las de la casona se suman con ustedes.',
   },
   cabana: {
     nombre: 'Cabaña', art: 'una cabaña', max: 6, img: 6, alt: 'Galería de una cabaña con pérgola de troncos y vigas azules',
     titulo: 'Las cabañas, con el cerro en la ventana', bajada: 'De dos plantas, para 2 a 6 personas, con dormitorio cerrado abajo y dos camas arriba.',
     tiene: ['De 2 a 6 personas', 'Dormitorio con cama king', 'Dos camas en planta alta', 'Dos sillones cama en el estar', 'Desayunador y living comedor', 'Hogar a leña', 'Parrilla individual', 'Ropa de cama', 'Wifi gratis', 'Estacionamiento gratis'],
-    fotos: [12, 7, 8, 11, 9, 2],
+    fotos: [12, 7, 8, 11, 9, 3],
   },
 };
 
 export const TEMPORADAS = { verano: ['Verano', 'Diciembre a febrero, con piletas'], invierno: ['Invierno', 'Junio a agosto, temporada de nieve'], resto: ['Resto del año', 'Marzo a mayo y septiembre a noviembre'] };
-
-export const DIA = {
-  verano: [
-    ['Mañana', 'Bajar al arroyo', 'Pasa por la propiedad. Se llega caminando, sin sacar el auto.', 14],
-    ['Mediodía', 'Asado en la parrilla', 'Cada cabaña tiene la suya. La proveeduría queda cerca.', 3],
-    ['Tarde', 'Pileta y reposera', 'O rafting, tirolesa y cabalgatas en la zona, para el que no se queda quieto.', 0],
-    ['Noche', 'Mesa larga', 'Cenar todos juntos, con la montaña en silencio.', 4],
-  ],
-  invierno: [
-    ['Mañana', 'Despertar con nieve', 'El cerro y el parque amanecen blancos.', 15],
-    ['Mediodía', 'Subir a Vallecitos', 'La nieve del Cordón del Plata, sin alejarse de la zona.', 13],
-    ['Tarde', 'Termas en Cacheuta', 'Están a 12 km del complejo.', 2],
-    ['Noche', 'Prender el hogar', 'Leña, vino y sobremesa larga.', 7],
-  ],
-};
 
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const fecha = (s) => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };

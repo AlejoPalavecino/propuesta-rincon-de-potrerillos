@@ -1,17 +1,15 @@
-import { FOTOS, TIPOS, TEMPORADAS, DIA, foto, iso, fecha, mas, hoy, noches, larga, corta, pesos, esc, db, guardar, reiniciar, libre, total } from './datos.js';
+import { FOTOS, TIPOS, GRUPOS, PASEO, PLANES, TEMPORADAS, foto, iso, fecha, mas, hoy, noches, larga, corta, pesos, esc, db, guardar, reiniciar, libre, total } from './datos.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const raiz = document.documentElement, otra = $('#v-otra'), inicio = $('#v-inicio');
-let escena, cabana;
 
 /* ---------- Estado de la reserva ---------- */
 const S = { paso: 1, n: 4, tipo: 'cabana', a: '', b: '', nombre: '', tel: '', hora: 'Entre las 14 y las 18', nota: '', enviada: null };
 const cant = (t = S.tipo) => (t === 'cabana' ? Math.ceil(S.n / 6) : 1);
 const nombreAloj = (t, c) => (t === 'casona' ? 'la casona' : c > 1 ? `${c} cabañas` : 'una cabaña');
 
-/* ---------- Barrido al aparecer ---------- */
+/* ---------- Fotos que se descubren al llegar ---------- */
 const ojo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { $$(':scope > .barre', e.target).forEach((x, i) => { x.style.setProperty('--i', i); x.classList.add('ve'); }); ojo.unobserve(e.target); } }), { rootMargin: '0px 0px -14% 0px' });
 // Se observa el contenedor: un paño recortado por completo no cuenta como visible
 const mirar = (r = document) => new Set($$('.barre:not(.ve)', r).map((x) => x.parentElement)).forEach((x) => { ojo.unobserve(x); ojo.observe(x); });
@@ -60,72 +58,73 @@ function tablaTarifas() {
   $('#tabla').innerHTML = `<table><thead><tr><th scope="col">Temporada</th><th scope="col">Cabaña</th><th scope="col">Casona</th></tr></thead><tbody>${Object.entries(TEMPORADAS).map(([k, [a, b]]) => `<tr><th scope="row">${a}<small>${b}</small></th><td>${v(k, 'cabana')}</td><td>${v(k, 'casona')}</td></tr>`).join('')}</tbody></table>`;
 }
 
-const visor = $('#visor');
-function ampliar(n, txt, alt) { $('img', visor).src = foto(n); $('img', visor).alt = alt || txt; $('p', visor).textContent = txt; visor.showModal(); }
-$('button', visor).onclick = () => visor.close(); visor.onclick = (e) => { if (e.target === visor) visor.close(); };
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) ampliar(b.dataset.foto, b.dataset.txt, $('img', b).alt); });
-
-/* ---------- Época y hora ---------- */
-function epoca(e) {
-  raiz.dataset.e = e; const inv = e === 'invierno'; escena?.epoca(inv);
-  $$('[data-epoca]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.epoca === e));
-  $('#fotopileta').src = foto(inv ? 15 : 0); $('#fotopileta').alt = inv ? 'El complejo nevado' : 'Pileta con cascada de piedra y reposeras';
-  $('#titpileta').textContent = inv ? 'El parque nevado' : 'Las dos piletas';
-  $('#txtpileta').textContent = inv ? 'Las piletas descansan hasta el verano y el parque se cubre de blanco.' : 'Unidas por una cascada de piedra, con 25 reposeras alrededor. Abren en verano.';
-  $('#horas').innerHTML = DIA[e].map(([h, t, d, f]) => `<li class="barre"><div class="im"><img loading="lazy" src="${foto(f)}" alt=""></div><div><time>${h}</time><h3>${t}</h3><p>${d}</p></div></li>`).join('');
-  mirar();
+/* ---------- Visor con todas las fotos ---------- */
+const visor = $('#visor'); let vista = 0;
+function ver(i) {
+  vista = (i + FOTOS.length) % FOTOS.length; const [n, t, a] = FOTOS[vista];
+  $('img', visor).src = foto(n); $('img', visor).alt = a; $('p', visor).textContent = `${t}. Foto ${vista + 1} de ${FOTOS.length}`;
+  new Image().src = foto(FOTOS[(vista + 1) % FOTOS.length][0]);
 }
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-epoca],[data-hora]'); if (!b) return;
-  if (b.dataset.epoca) epoca(b.dataset.epoca);
-  else { escena?.noche(b.dataset.hora === 'noche'); $$('[data-hora]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }
-});
+visor.onclick = (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (v === '0') visor.close(); else if (v) ver(vista + +v); };
+visor.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) ver(vista + d); };
+let toque = null;
+visor.addEventListener('pointerdown', (e) => { toque = e.target.tagName === 'IMG' ? e.clientX : null; });
+visor.addEventListener('pointerup', (e) => { if (toque !== null && Math.abs(e.clientX - toque) > 40) ver(vista + (e.clientX < toque ? 1 : -1)); toque = null; });
+$('img', visor).draggable = false; $('img', visor).style.touchAction = 'pan-y pinch-zoom';
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) { ver(FOTOS.findIndex((f) => f[0] === +b.dataset.foto)); visor.showModal(); } });
 
 /* ---------- Inicio ---------- */
-$('#riel').innerHTML = FOTOS.map(([n, t, a]) => `<button type="button" class="barre" data-foto="${n}" data-txt="${t}"><img loading="lazy" src="${foto(n)}" alt="${a}"><span>${t}</span></button>`).join('');
-$$('[data-tira]').forEach((b) => { b.onclick = () => $('#riel').scrollBy({ left: b.dataset.tira * ($('#riel button').offsetWidth + 14), behavior: quieto ? 'auto' : 'smooth' }); });
-const personasCabana = () => {
-  const n = Math.min(S.n, 6), usa = Math.ceil(n / 2);
-  $$('#camas li').forEach((l) => l.classList.toggle('on', +l.dataset.c <= usa)); cabana?.personas(n); $('#resCab').textContent = `Reservar para ${n}`;
-};
-const verPersonas = contador($('[data-personas]'), 6, personasCabana);
-$('#resCab').onclick = () => { S.n = Math.min(S.n, 6); S.tipo = 'cabana'; S.paso = 1; };
-$('#techo').onclick = (e) => { const ab = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', ab); e.target.textContent = ab ? 'Cerrar el techo' : 'Abrir el techo'; cabana?.abrir(ab); };
+$('#hojas').innerHTML = GRUPOS.map((g, i) => `<article class="hojita${i === 1 ? ' on' : ''}"><img loading="lazy" src="${foto(g.img)}" alt="${g.alt}"><button type="button" aria-expanded="${i === 1}" aria-label="${g.t}"></button>
+  <div class="dato"><h3>${g.t}</h3><div class="mas"><div><p>${g.d}</p><p class="acc"><a class="btn claro" href="#reservar" data-tipo="${g.tipo}" data-n="${g.n}">Reservar</a><a class="btn linea" href="#${g.tipo}">${g.ver}</a></p></div></div></div></article>`).join('');
+const abrirHoja = (h) => $$('.hojita').forEach((x) => { x.classList.toggle('on', x === h); $('button', x).setAttribute('aria-expanded', x === h); });
+$('#hojas').onclick = (e) => { const b = e.target.closest('.hojita>button'); if (b) abrirHoja(b.parentElement); };
 
-const NOMBRES = ['Vista general', 'La casona', 'Las cabañas', 'Las piletas', 'El arroyo'];
-$('#paradas').innerHTML = NOMBRES.map((n, i) => `<button type="button" data-parada="${i}">${n}</button>`).join('');
-const bloques = $$('.parada'), tour = $('#recorrido');
-// Cada parada queda quieta mientras se lee y la cámara viaja entre una y otra
-function posicion() {
-  if (inicio.hidden) return;
-  const y = scrollY, alto = innerHeight; let v = 0;
-  for (let i = 1; i < bloques.length; i++) {
-    const ini = bloques[i].offsetTop + $('.textos').offsetTop - alto * .95, fin = ini + alto * .75;
-    v += Math.max(0, Math.min(1, (y - ini) / (fin - ini)));
-  }
-  escena?.avanzar(v); const k = Math.round(v); $('.fijo').dataset.k = k;
-  $$('#paradas button').forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+$('#riel').innerHTML = PASEO.map(([n, w, r, a]) => { const f = FOTOS.find((x) => x[0] === n); return `<button type="button" data-foto="${n}" style="--w:${w}px;--r:${r};--a:${a}"><i><img loading="lazy" src="${foto(n)}" alt="${f[2]}"></i><span>${f[1]}</span></button>`; }).join('');
+
+$('#planes').innerHTML = PLANES.map(([t, d], i) => `<button type="button" aria-pressed="${!i}"><b>${t}</b><span><em>${d}</em></span></button>`).join('');
+$('#vistaplan').innerHTML = PLANES.map(([, , n, a], i) => `<img loading="lazy" src="${foto(n)}" alt="${a}" class="${i ? '' : 'va'}" ${i ? 'aria-hidden="true"' : ''}>`).join('');
+let plan = 0;
+function elegirPlan(i) {
+  if (i === plan) return; const im = $$('#vistaplan img');
+  im.forEach((x, k) => { x.className = k === plan ? 'va' : k === i ? 'on' : ''; x.toggleAttribute('aria-hidden', k !== i); });
+  $$('#planes button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); plan = i;
 }
-addEventListener('scroll', posicion, { passive: true }); addEventListener('resize', posicion);
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-parada]'); if (!b) return; const i = +b.dataset.parada;
-  scrollTo({ top: i ? bloques[i].offsetTop + $('.textos').offsetTop : 0, behavior: quieto ? 'auto' : 'smooth' });
-});
+$$('#planes button').forEach((b, i) => { b.onclick = () => elegirPlan(i); });
+
+/* ---------- Efectos atados al scroll ---------- */
+const paseo = $('#fotos'), riel = $('#riel'), ancha = matchMedia('(min-width: 821px) and (min-height: 620px)'); let corre = 0, pedido = 0;
+// En pantallas grandes el scroll pasea las fotos de costado. En celular se deslizan con el dedo.
+function medir() {
+  const lat = ancha.matches && !quieto; raiz.classList.toggle('lateral', lat);
+  if (lat && !inicio.hidden) { corre = Math.max(0, riel.scrollWidth - innerWidth); paseo.style.setProperty('--largo', `${corre + innerHeight}px`); } else if (!lat) { corre = 0; riel.style.removeProperty('--x'); }
+  pintar();
+}
+function pintar() {
+  pedido = 0; const y = scrollY, alto = innerHeight;
+  document.body.classList.toggle('sobre', !inicio.hidden && y < 70 && !$('#menu').classList.contains('on'));
+  if (inicio.hidden || quieto) return;
+  if (y < alto) $('#hero').style.setProperty('--h', Math.min(1, y / alto).toFixed(4));
+  if (!corre) return; const x = Math.max(0, Math.min(corre, y - paseo.offsetTop)); riel.style.setProperty('--x', x.toFixed(1));
+  $$('button', riel).forEach((b) => b.style.setProperty('--p', Math.max(0, Math.min(1, (b.offsetLeft + b.offsetWidth - x) / (innerWidth + b.offsetWidth))).toFixed(3)));
+}
+addEventListener('scroll', () => { pedido ||= requestAnimationFrame(pintar); }, { passive: true }); addEventListener('resize', medir);
+// Con el teclado, la foto enfocada tiene que quedar a la vista
+riel.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (corre && b.matches(':focus-visible')) { $('.quieta').scrollLeft = 0; scrollTo({ top: paseo.offsetTop + Math.max(0, Math.min(corre, b.offsetLeft - 80)), behavior: 'instant' }); } });
 
 /* ---------- Ficha de casona y cabaña ---------- */
 function ficha(tipo) {
   const T = TIPOS[tipo];
   otra.innerHTML = `<section class="muro portada"><figure class="foto barre"><img src="${foto(T.img)}" alt="${T.alt}"></figure>
-    <div class="pano"><a class="volver" href="#inicio">Volver al inicio</a><h1>${T.titulo}</h1><p style="margin-top:18px">${T.bajada}</p><p class="acc"><a class="btn" href="#reservar" data-tipo="${tipo}">Reservar</a><a class="btn linea" href="#${tipo === 'casona' ? 'cabana' : 'casona'}">Ver ${tipo === 'casona' ? 'las cabañas' : 'la casona'}</a></p></div></section>
-    <section class="muro mosaico">${T.fotos.map((n) => { const f = FOTOS.find((x) => x[0] === n), t = f?.[1] || (n === 15 ? 'El complejo nevado' : 'El parque'); return `<button type="button" class="barre" data-foto="${n}" data-txt="${t}"><img src="${foto(n)}" alt="${f?.[2] || t}"></button>`; }).join('')}</section>
+    <div class="pano"><a class="volver" href="#inicio">Volver al inicio</a><h1>${T.titulo}</h1><p style="margin-top:18px">${T.bajada}</p>${T.aviso ? `<p class="chica">${T.aviso}</p>` : ''}<p class="acc"><a class="btn" href="#reservar" data-tipo="${tipo}">Reservar</a><a class="btn linea" href="#${tipo === 'casona' ? 'cabana' : 'casona'}">Ver ${tipo === 'casona' ? 'las cabañas' : 'la casona'}</a></p></div></section>
+    <section class="muro mosaico">${T.fotos.map((n) => { const f = FOTOS.find((x) => x[0] === n); return `<button type="button" class="barre" data-foto="${n}"><img src="${foto(n)}" alt="${f[2]}"></button>`; }).join('')}</section>
     <section class="muro datos"><div class="pano cielo"><h2>Qué tiene</h2><ul class="lista">${T.tiene.map((x) => `<li>${x}</li>`).join('')}</ul></div>
     <div class="pano"><h2>Cuándo está libre</h2><div id="cal"></div><p class="acc"><a class="btn" href="#reservar" data-tipo="${tipo}">Elegir fechas</a></p></div></section>`;
   calendario($('#cal'), { tipo }); $('#cal').querySelector('.meses').style.gridTemplateColumns = '1fr';
   const un = () => { $$('#cal .mes')[1]?.remove(); const x = $('#cal .meses'); if (x) x.style.gridTemplateColumns = '1fr'; }; un();
   $('#cal').addEventListener('click', un);
 }
-otra.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-tipo]'); if (!b) return;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('a[data-tipo]'); if (!b) return; if (b.dataset.n) S.n = +b.dataset.n;
   if (S.tipo !== b.dataset.tipo) { S.a = S.b = ''; } S.tipo = b.dataset.tipo; S.paso = 1; S.enviada = null;
 });
 
@@ -202,7 +201,7 @@ function listo(foco) {
 let solapa = 'consultas', calTipo = 'casona', respondida = null;
 function panel() {
   const tabs = { consultas: 'Consultas', calendario: 'Calendario', tarifas: 'Tarifas' };
-  otra.innerHTML = `<section class="muro"><div class="pano"><div class="fila"><div><h1 style="font-size:clamp(2.2rem,4.4vw,3.6rem)">El panel del complejo</h1><p style="margin-top:12px">Esto lo ven solo ustedes. Los datos son de ejemplo y se guardan en este navegador.</p></div><button type="button" class="btn linea chico" id="reini">Reiniciar ejemplo</button></div>
+  otra.innerHTML = `<section class="muro"><div class="pano"><div class="fila"><div><h1>El panel del complejo</h1><p style="margin-top:12px">Esto lo ven solo ustedes. Los datos son de ejemplo y se guardan en este navegador.</p></div><button type="button" class="btn linea chico" id="reini">Reiniciar ejemplo</button></div>
     <div class="solapas" role="tablist">${Object.entries(tabs).map(([k, t]) => `<button type="button" role="tab" id="t-${k}" data-s="${k}" aria-selected="${k === solapa}" aria-controls="hoja" tabindex="${k === solapa ? 0 : -1}">${t}${k === 'consultas' ? ` (${db.consultas.filter((c) => c.estado === 'nueva').length})` : ''}</button>`).join('')}</div><div class="hoja" id="hoja" role="tabpanel" aria-labelledby="t-${solapa}"></div></div></section>`;
   const H = $('#hoja');
   $('.solapas').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { solapa = b.dataset.s; panel(); $('#t-' + solapa).focus(); } };
@@ -226,56 +225,34 @@ function panel() {
   }
 }
 
-/* ---------- Navegación con telón ---------- */
+/* ---------- Navegación ---------- */
 const VISTAS = { casona: () => ficha('casona'), cabana: () => ficha('cabana'), reservar: () => reservar(), panel };
 const TITULOS = { casona: 'La casona', cabana: 'Las cabañas', reservar: 'Reservar', panel: 'Panel del complejo' };
 let actual = 'inicio', turno = 0;
 function mostrar(h) {
   const v = VISTAS[h]; inicio.hidden = !!v; otra.hidden = !v; otra.className = v ? 'vista' : ''; otra.innerHTML = '';
-  if (v) { v(); mirar(otra); scrollTo({ top: 0, behavior: 'instant' }); } else { verPersonas(); personasCabana(); tablaTarifas(); const d = h && h !== 'inicio' && document.getElementById(h); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); posicion(); }
+  if (v) { v(); mirar(otra); scrollTo({ top: 0, behavior: 'instant' }); } else { tablaTarifas(); medir(); const d = h && h !== 'inicio' && document.getElementById(h); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }
+  pintar();
   document.title = `${v ? TITULOS[h] + ', ' : ''}Rincón de Potrerillos, propuesta de web`;
   $$('.cab nav a').forEach((a) => (a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 }
-async function navegar() {
+function navegar() {
   const h = location.hash.slice(1) || 'inicio', id = ++turno; menu(false);
   if (h === 'contenido') return;
   const vh = VISTAS[h] ? h : 'inicio';
   if (vh === actual && vh === 'inicio') { const d = document.getElementById(h); if (d && h !== 'inicio') d.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); else scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); return; }
-  const T = $('#telon'); T.className = 'telon tapa'; await espera(quieto ? 0 : 360); if (id !== turno) return;
-  actual = vh; mostrar(h); $('#contenido').focus({ preventScroll: true });
-  T.className = 'telon destapa'; await espera(450); if (id === turno) T.className = 'telon';
+  const cambia = () => { if (id !== turno) return; actual = vh; mostrar(h); $('#contenido').focus({ preventScroll: true }); };
+  if (quieto || !document.startViewTransition) return cambia();
+  const t = document.startViewTransition(cambia); t.ready.catch(() => {}); t.finished.catch(() => {});
 }
 addEventListener('hashchange', navegar);
 // Tocar de nuevo el mismo enlace también tiene que llevar al lugar
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); navegar(); } });
-function menu(si) { $('#menu').classList.toggle('on', si); $('#abre').setAttribute('aria-expanded', si); }
+function menu(si) { $('#menu').classList.toggle('on', si); $('#abre').setAttribute('aria-expanded', si); pintar(); }
 $('#abre').onclick = () => menu($('#abre').getAttribute('aria-expanded') !== 'true');
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#menu').classList.contains('on')) { menu(false); $('#abre').focus(); } });
 
 /* ---------- Arranque ---------- */
-const barra = (v) => { $('#barra').style.transform = `scaleX(${v})`; };
-// La cabaña por dentro se arma después de entrar, o antes si ya la están por ver
-async function armarCabana() {
-  const caja = $('.maqueta');
-  await Promise.race([espera(4000), new Promise((r) => { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); r(); } }, { rootMargin: '900px' }); o.observe(caja); })]);
-  try {
-    const m = await import('./cabana3d.js'); cabana = await m.crearCabana($('#cabana3d'));
-    cabana.abrir($('#techo').getAttribute('aria-pressed') === 'true'); cabana.personas(+$('#resCab').textContent.replace(/\D/g, '') || Math.min(S.n, 6));
-  } catch (e) { console.warn('Sin 3D:', e); caja.classList.add('sin'); }
-}
-let entro = false;
-async function arrancar() {
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  epoca('verano'); barra(.2); const h = location.hash.slice(1); actual = VISTAS[h] ? h : 'inicio';
-  const tres = (async () => {
-    try {
-      const m = await import('./complejo3d.js'); barra(.7); await espera(30);
-      escena = await m.crearComplejo($('#escena')); $('.fijo').classList.add('viva'); escena.epoca(raiz.dataset.e === 'invierno'); if (entro) escena.entrar(); barra(.95);
-    } catch (e) { console.warn('Sin 3D:', e); $('.fijo').classList.add('sin'); }
-  })();
-  // La carga nunca retiene a nadie más de siete segundos
-  await Promise.race([Promise.all([tres, document.fonts.ready, espera(quieto ? 0 : 1900)]), espera(7000)]);
-  barra(1); await espera(quieto ? 0 : 260);
-  mostrar(h); $('#carga').classList.add('fin'); entro = true; escena?.entrar(); mirar(); armarCabana(); await espera(1200); $('#carga').remove();
-}
-arrancar();
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+{ const h = location.hash.slice(1); actual = VISTAS[h] ? h : 'inicio'; mostrar(h); }
+mirar(); document.fonts.ready.then(medir);

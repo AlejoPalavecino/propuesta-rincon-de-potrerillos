@@ -4,12 +4,12 @@ Maqueta navegable hecha por Cumbres Digitales. **No es el sitio oficial**, no to
 
 ## Qué incluye
 
-- Recorrido 3D del complejo, con verano, invierno, día y noche.
-- Cabaña 3D que se abre y muestra las camas según la cantidad de personas.
+- Portada a pantalla completa con el Cordón del Plata.
+- Alojamiento según quiénes vienen, paseo de fotos por los ambientes, actividades y visor con todas las fotos.
 - Fichas de la casona y de las cabañas, con disponibilidad de ejemplo.
 - Reserva en cuatro pasos y panel del complejo (consultas, calendario y tarifas).
 
-HTML, CSS y JavaScript sin compilación. Three.js 0.184.0 se carga desde jsDelivr. Las fotos son del complejo y se enlazan desde su ficha en Welcome Argentina.
+HTML, CSS y JavaScript sin compilación ni librerías. Las fotos del complejo se enlazan desde su ficha en Welcome Argentina. La de portada es [Cordón del Plata](https://commons.wikimedia.org/wiki/File:Mendoza_-_Cord%C3%B3n_del_Plata.JPG), de Leandro Kibisz, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Verla en la computadora
 
